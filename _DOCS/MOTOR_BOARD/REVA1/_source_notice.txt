@@ -1,0 +1,202 @@
+       Notice Utilisation
+Collecteur de données animalières
+
+
+
+
+                1
+      Le collecteur de données animalières est un dispositif conçu
+pour capturer des images de différentes espèces de mammifères, dans
+le respect du cadre juridique en vigueur au sein de votre communauté
+de communes. Il est destiné à la surveillance et à l’observation de la
+faune dans les espaces publics autorisés, conformément à la
+réglementation applicable.
+
+Cet appareil permet de réaliser des prises de vue en local (via une
+carte SD) ou de transmettre les données via un réseau Internet (Wi-Fi
+ou module 4G). Les images peuvent ainsi être envoyées vers un
+système de stockage distant (voir section « Ressources – Stockage
+distant ») pour archivage et exploitation.
+
+Le dispositif capture des images d’une résolution de 2 mégapixels.
+Chaque image est associée à des métadonnées comprenant :
+
+  ●​ la température,
+  ●​ le taux d’humidité,
+  ●​ la localisation géographique,
+  ●​ l’horodatage de la prise de vue.​
+
+
+Contenu du Produit :
+
+  ●​ Piège photographique ( Boitier + Carte électronique )
+  ●​ Module 4G + Antenne
+  ●​ Module de détection ( PIR )
+  ●​ Batterie 12V avec connecteur Jack DC
+  ●​ Sangle de fixation
+  ●​ Guide d’utilisation
+
+
+
+
+                                   2
+Présentation du Produit :
+
+photo attente joris
+
+
+
+
+                            3
+                             Renseignements Techniques
+
+Tension d’alimentation carte ( Vbus )          12V
+
+Courant d'entrée Max ( Ibus )                  500 mA
+
+Courant Pic d’entrée ( Ibus )                  2A
+
+Puissance Max ( P )                            2,5 W
+
+Tension Alimentation ( +5V_Alim )              5V
+
+Tension Power Up ( +5V_PWR )                   5V
+
+Tension de sortie Led IR ( VLed )              12V
+
+Masse commune ( GND )
+
+
+                                Alimentation Connecteur
+
+J7 - PA1010D ( GPS - RS232 )                   5V - Power Up ( +5V_PWR )
+
+J6 - BN220 ( GPS - RS232 )                     5V - Power Up ( +5V_PWR )
+
+J4 - DHT22 ( Température + Humidité )          5V - Power Up ( +5V_PWR )
+
+J12 - Module Supplémentaire ( I2C )            5V - Power Up ( +5V_PWR )
+
+J11 - Module Supplémentaire ( I2C )            5V - Power Up ( +5V_PWR )
+
+J3 - SR505 ( PIR )                             5V - Power Alimentation ( +5V_Alim )
+
+J5 - Module TF SD ( SPI )                      5V - Power Up ( +5V_PWR )
+
+J1 - Module Transmission ( 4G - RS232 )        5V - Power Up ( +5V_PWR )
+
+J2 - LED IR                                    12V - Alimentation carte ( Vbus )
+
+Masse commune ( GND )
+
+
+                                  Jumper Connecteur
+
+JP1 - Current Mesure                           5V - Power Alimentation ( +5V_Alim )
+
+Masse commune ( GND )
+
+
+
+
+                                           4
+Description :
+ La carte électronique est alimentée en 12 V DC via un connecteur jack d’alimentation.
+L’ensemble des dispositifs d’entrée et de sortie est référencé sur une masse commune (plan
+de masse).
+
+La carte est équipée d’un bouton RESET, permettant de redémarrer le microcontrôleur. Une
+LED rouge de DEBUG peut être activée afin d’indiquer le passage de la carte en mode
+Power-Up (mise sous tension).
+
+Le système est configurable et peut être utilisé selon plusieurs modes de fonctionnement :
+
+  ●​   Mode local : sauvegarde des photos et des métadonnées sur une carte SD.
+  ●​   Mode Wi-Fi : transmission des photos et des métadonnées via un réseau
+       domestique vers un serveur distant.
+  ●​   Mode 4G : transmission des photos et des métadonnées via un réseau mobile vers
+       un serveur distant.​
+
+
+La configuration du système est définie directement dans le code du microcontrôleur, au
+niveau de la section Header ( Haut du fichier CONFIG du système ).
+
+Plusieurs paramètres peuvent être ajustés, notamment :
+
+  ●​   Réinitialisation de la localisation et de l’horodatage
+  ●​   Nombre de photos prises par détection de mouvement
+  ●​   Résolution des images (par défaut : 1600 × 1200)
+  ●​   Activation du mode DEBUG (LED rouge)
+
+Cette modularité permet d’adapter le système aux différents besoins d’exploitation et aux
+contraintes du terrain.
+
+
+
+
+1. Ouverture du boîtier
+
+   1.​ Ouvrir le boîtier à l’aide des deux poignées situées sur les côtés
+   2.​ Débrancher la batterie pour éviter tout risque électrique.
+
+2. Accès à la carte électronique
+
+   3.​ Dévisser les 4 vis de la plaque de protection de la carte.
+   4.​ Dévisser les 4 vis de maintien du circuit dans le boîtier.
+   5.​ Connecter la carte de développement à un ordinateur à l’aide d’un câble USB
+       Type-C.​
+
+
+
+3. Configuration du piège caméra (modification du code)
+
+
+                                             5
+   6.​ Ouvrir le projet dans un logiciel de développement compatible avec le
+       microcontrôleur.​
+
+
+Configurer les paramètres suivants :
+
+   ●​ Choix du mode de fonctionnement :
+        ○​ Local
+        ○​ Wi-Fi
+        ○​ Distant​
+
+   ●​ Choix de la résolution de capture
+   ●​ Choix du taux de rafraîchissement de l’horodatage​
+
+
+
+4. Configuration selon le mode choisi
+
+Si le mode Wi-Fi ou Distant est sélectionné :
+
+   1.​ Installer le serveur distant (voir section Installation du serveur distant).
+   2.​ Configurer l’adresse du serveur (voir section Adressage du serveur).
+
+Si le mode Local est sélectionné :
+
+   1.​ Vérifier que la carte microSD est correctement installée dans son emplacement.
+
+5. Téléversement du programme
+
+   7.​ Téléverser le nouveau code dans le microcontrôleur.
+   8.​ Débrancher le câble USB Type-C.
+
+⚠ Vérifier que le jumper (JP1) est correctement positionné.
+
+6. Fermeture du boîtier
+
+   9.​ Revisser le circuit dans le boîtier.
+   10.​Revisser la plaque de protection.
+
+7. Mise sous tension
+
+   11.​Rebrancher la batterie pour alimenter le système.
+
+
+
+
+                                               6
+

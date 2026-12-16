@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tocloft}
+\usepackage{tablefootnote}
+\usepackage{float}
+\usepackage{lipsum} % Just to generate dummy text for this example
+\usepackage[pages=all]{background}
+\usepackage{booktabs}     % For clean horizontal table rules
+\usepackage{bytefield}    % For drawing register bit fields
+\usepackage[table]{xcolor} % For subtle header shading
+\usepackage{placeins}
+\usepackage{tikz-timing}
+\usetikztiminglibrary{arrows}
+\usetikzlibrary{decorations.pathreplacing} % Nécessaire pour les accolades (brace)
+
+
+% Define a subtle color for table headers and reserved bits
+\definecolor{headergray}{gray}{0.92}
+\definecolor{reservedgray}{gray}{0.85}
+
+% 2. Configure the watermark text and appearance
+\backgroundsetup{
+  scale=3,
+  color=black,
+  opacity=0.15,        % Adjust transparency (0 = invisible, 1 = solid)
+  angle=45,            % Diagonal angle
+  contents={%
+    \fontsize{40}{48}\selectfont\textbf{Preliminary}
+  }
+}
+
+\geometry{margin=2.5cm}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt}
+
+\definecolor{NoticeBlue}{HTML}{1D3557}
+\definecolor{NoticeAccent}{HTML}{E07A5F}
+\definecolor{NoticeLight}{HTML}{F1FAEE}
+
+\hypersetup{colorlinks=true,linkcolor=NoticeBlue,urlcolor=NoticeBlue}
+
+\titleformat{\section}
+	{\Large\bfseries\color{NoticeBlue}}
+	{\thesection}
+	{0.6em}
+	{}
+	[\color{NoticeAccent}\titlerule]
+
+\titleformat{\subsection}
+	{\large\bfseries\color{NoticeBlue}}
+	{\thesubsection}
+	{0.6em}
+	{}
+
+\titlespacing*{\section}{0pt}{1.2em}{0.8em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.5em}
+
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cftsecfont}{\color{NoticeBlue}\bfseries}
+\renewcommand{\cftsecpagefont}{\color{NoticeBlue}\bfseries}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{NoticeBlue}{\NomProduit}}
+\rhead{\textcolor{NoticeBlue}{Datasheet1}}
+\cfoot{\textcolor{NoticeBlue}{\thepage/\pageref{LastPage}}}
+\setlength{\headheight}{14pt}
+
+\input{param.tex}
+
+\title{Datasheet Motor Board\\\large \NomProduit}
+\author{Nolan BUCHET}
+\date{\DateNotice\\Version \VersionProduit -- Reference \ReferenceNotice}
+
+\newcommand{\MakeCustomCover}{
+		\begin{titlepage}
+				\thispagestyle{empty}
+				\centering
+				\vspace*{1.8cm}
+
+				{\color{NoticeBlue}\rule{\textwidth}{1.4pt}\\[0.8cm]}
+				{\Huge\bfseries\color{NoticeBlue} Documentation\\[0.2cm]}
+				{\LARGE\bfseries\color{NoticeAccent} \NomProduit\\[0.8cm]}
+				{\color{NoticeBlue}\rule{\textwidth}{1.4pt}}
+
+				\vspace{1.2cm}
+
+				\fcolorbox{NoticeBlue}{NoticeLight}{%
+						\parbox{0.86\textwidth}{
+								\vspace{0.4cm}
+								\textbf{Reference :} \ReferenceNotice\\[0.2cm]
+								\textbf{Version :} \VersionProduit\\[0.2cm]
+								\textbf{Date :} \DateNotice\\[0.2cm]
+								\textbf{Auteur :} \AuteurNotice
+								\vspace{0.4cm}
+						}
+				}
+
+				\vfill
+				{\small\textcolor{NoticeBlue}{Documenatation - Datasheet - Reference}}
+		\end{titlepage}
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\MakeCustomCover
+\clearpage
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+
+\include{Include/Introduction}
+
+\include{Include/Caracteristique}
+
+\include{Include/Connectique}
+
+\include{Include/Chrono}
+
+\include{Include/Register}
+
+
+\end{document}

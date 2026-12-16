@@ -1,0 +1,27 @@
+\section{Connectivity}
+
+The Motor Board is equipped with a robust connectivity solution, featuring an I2C interface that enables seamless communication with various microcontrollers and systems. This interface allows for efficient data transfer and control, making the board highly versatile in different application scenarios.
+\\
+
+The main connectivity ( J103 ) is designed like that :
+\begin{itemize}
+    \item 5V : Power supply for high power consumption
+    \item 3.3V : Power supply for microcontroller
+    \item SDA : I2C data line
+    \item SCL : I2C clock line
+    \item Pull-Down resistors are already present on the board for the recognition of devices for MAE projects.
+    \item GND : Ground connection
+\end{itemize}
+
+\vspace{30px}
+
+The second connectivity ( J101 ) is designed like that :
+\begin{itemize}
+    \item 3.3V : Power supply for microcontroller
+    \item GND : Ground connection
+    \item SWDIO : Serial Wire Debug Input/Output for programming and debugging
+    \item RESET : Reset pin for the microcontroller
+\end{itemize}
+
+
+

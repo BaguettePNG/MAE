@@ -1,0 +1,11 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {section}{\numberline {2}Features}{3}{section.2}%
+\contentsline {section}{\numberline {3}Connectivity}{4}{section.3}%
+\contentsline {section}{\numberline {4}Chronograme}{5}{section.4}%
+\contentsline {section}{\numberline {5}Register Descriptions}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}REG0: Motor ID (Address: \texttt {0x00}, Reset: \texttt {0x32})}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}REG1: Motor Control (Address: \texttt {0x01}, Reset: \texttt {0x00})}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}REG2 \& REG3: PWM DUTY LOW AND HIGH (Address: \texttt {0x02 \& 0x03}, Reset: \texttt {0x00})}{7}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}REG4 \& REG5: CURRENT LOW AND HIGH (Address: \texttt {0x04 \& 0x05}, Reset: \texttt {0x00})}{7}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}REG6: STATUS REGISTER (Address: \texttt {0x06}, Reset: \texttt {0x00})}{8}{subsection.5.5}%

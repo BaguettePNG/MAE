@@ -1,0 +1,52 @@
+\section{Chronograme}
+
+\begin{tikztimingtable}[%
+    timing/slope=0.1,
+    timing/coldist=4pt,
+    xscale=2.2, yscale=1.8
+]
+    SCL & 2H 2L 2H \\
+    SDA & H L 2H L H \\
+    \extracode
+    % Grille verticale en arrière-plan
+    \begin{pgfonlayer}{background}
+        \vertlines[gray!30, dashed]{1,2,3,4,5}
+    \end{pgfonlayer}
+    % Annotations directement au premier plan (sans pgfonlayer)
+    \node[above, font=\bfseries\small, color=blue] at (1.5, 2.2) {START (S)};
+    \draw[->, thick, blue] (1.5, 2.1) -- (1.05, 0.5);
+    
+    \node[above, font=\bfseries\small, color=red] at (4.5, 2.2) {STOP (P)};
+    \draw[->, thick, red] (4.5, 2.1) -- (5.0, 0.5);
+\end{tikztimingtable}
+
+\vspace{1.2cm}
+
+\section*{2. Trame complète d'écriture I2C (1 octet)}
+Exemple d'envoi d'un octet vers un esclave à une adresse sur 7 bits.
+
+\vspace{0.8cm}
+
+\begin{tikztimingtable}[%
+    timing/slope=0.08,
+    timing/coldist=4pt,
+    xscale=0.75, yscale=1.8 % Échelle ajustée pour tenir sur une page A4
+]
+    SCL & H L 9{LH} L 9{LH} H \\
+    SDA & H L 2D{A6} 2D{A5} 2D{A4} 2D{A3} 2D{A2} 2D{A1} 2D{A0} [blue] 2D{W=0} [green!60!black] 2D{ACK} 
+          2D{D7} 2D{D6} 2D{D5} 2D{D4} 2D{D3} 2D{D2} 2D{D1} 2D{D0} [green!60!black] 2D{ACK} L H \\
+    \extracode
+    % Grille verticale
+    \begin{pgfonlayer}{background}
+        \vertlines[gray!25, dashed]{2,4,6,8,10,12,14,16,18,20,21,23,25,27,29,31,33,35,37,39}
+    \end{pgfonlayer}
+    % Accolades et légendes au premier plan
+    \draw[decorate, decoration={brace, amplitude=5pt}] (2, 1.3) -- (16, 1.3) 
+        node[midway, above=6pt, font=\footnotesize\bfseries] {Adresse Esclave (7 bits)};
+        
+    \draw[decorate, decoration={brace, amplitude=5pt}] (21, 1.3) -- (37, 1.3) 
+        node[midway, above=6pt, font=\footnotesize\bfseries] {Octet de donnée (8 bits)};
+        
+    \node[below, font=\scriptsize\bfseries, color=blue] at (1.5, -1.8) {Start};
+    \node[below, font=\scriptsize\bfseries, color=red] at (39.5, -1.8) {Stop};
+\end{tikztimingtable}

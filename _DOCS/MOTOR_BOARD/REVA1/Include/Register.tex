@@ -1,0 +1,247 @@
+\section{Register Descriptions}
+
+This section provides a summary of the registers available on the Motor Board.
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{l c c c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Name} & \textbf{Address} & \textbf{Size} & \textbf{Reset Value} & \textbf{Protection} & \textbf{Description} \\
+        \midrule
+        \texttt{REG0} & \texttt{0x00} & 8 bits & \texttt{0x32} & R & Motor ID \\
+        \texttt{REG1} & \texttt{0x01} & 8 bits & \texttt{0x00} & R/W & Control register \\
+        \texttt{REG2} & \texttt{0x02} & 8 bits & \texttt{0x00} & R/W & PWM Duty Low Register \\
+        \texttt{REG3} & \texttt{0x03} & 8 bits & \texttt{0x00} & R/W & PWM Duty High Register \\
+        \texttt{REG4} & \texttt{0x04} & 8 bits & \texttt{0x00} & R & Current Low Register \\
+        \texttt{REG5} & \texttt{0x05} & 8 bits & \texttt{0x00} & R & Current High Register \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Register Summary}
+    \label{tab:reg_map}
+\end{table}
+\FloatBarrier
+
+% --- REG0 SECTION ---
+\subsection{REG0: Motor ID (Address: \texttt{0x00}, Reset: \texttt{0x32})}
+
+This register is used to know the ID of the motor board. It is read-only and provides information about the specific version of the board.
+
+\begin{figure}[H]
+    \centering
+    \begin{bytefield}[bitwidth=1.8cm, endianness=big]{8}
+        \bitheader{0-7} \\
+        \bitbox{8}{ID[7:0]} \\
+        \bitbox{8}{\footnotesize R}
+    \end{bytefield}
+    \caption{REG0 Bit Assignments}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c l c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Bit} & \textbf{Field} & \textbf{Access} & \textbf{Reset} & \textbf{Description} \\
+        \midrule
+        7:0 & \texttt{ID} & R & \texttt{0x32} & Identification code \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier
+
+% --- REG1 SECTION ---
+\subsection{REG1: Motor Control (Address: \texttt{0x01}, Reset: \texttt{0x00})}
+
+This register is used to control the motor's operation. It allows for enabling/disabling the motor, setting its direction, and controlling sleep and brake modes.
+
+\begin{figure}[H]
+    \centering
+    \begin{bytefield}[bitwidth=1.8cm, endianness=big]{8}
+        \bitheader{0-7} \\
+        \bitbox{3}{\colorbox{black}{\textcolor{white}{\scriptsize RESERVED}}} &
+        \bitbox{1}{\scriptsize ERR} &
+        \bitbox{1}{\scriptsize BRK} &
+        \bitbox{1}{\scriptsize DIR} &
+        \bitbox{1}{\scriptsize SLP} &
+        \bitbox{1}{\scriptsize EN} \\
+        \bitbox{3}{\footnotesize R} &
+        \bitbox{1}{\footnotesize R} &
+        \bitbox{1}{\footnotesize R/W} &
+        \bitbox{1}{\footnotesize R/W} &
+        \bitbox{1}{\footnotesize R/W} &
+        \bitbox{1}{\footnotesize R/W}
+    \end{bytefield}
+    \caption{REG1 Bit Assignments}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c l c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Bit} & \textbf{Field} & \textbf{Access} & \textbf{Reset} & \textbf{Description} \\
+        \midrule
+        7:5 & \texttt{RESERVED} & R & \texttt{000} & Reserved \\
+        \midrule
+        4 & \texttt{ERR} & R & \texttt{0} & 0: No Error; 1: Error \\
+        \midrule
+        3 & \texttt{BRK} & R/W & \texttt{0} & 0: Release; 1: Brake \\
+        \midrule
+        2 & \texttt{DIR} & R/W & \texttt{0} & 0: Forward; 1: Reverse \\
+        \midrule
+        1 & \texttt{SLP} & R/W & \texttt{0} & 0: Normal; 1: Sleep \\
+        \midrule
+        0 & \texttt{EN} & R/W & \texttt{0} & 0: Enable; 1: Disable \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier
+
+% --- REG2 AND REG3 SECTION ---
+\subsection{REG2 \& REG3: PWM DUTY LOW AND HIGH (Address: \texttt{0x02 \& 0x03}, Reset: \texttt{0x00})}
+
+This register pair is used to set the PWM duty cycle for motor speed control. REG2 holds the lower 8 bits, while REG3 holds the upper 8 bits of the 16-bit PWM value.
+
+\begin{figure}[H]
+    \centering
+    \begin{bytefield}[bitwidth=1.8cm, endianness=big]{8}
+        \bitheader{0-7} \\
+        \bitbox{8}{PWM LOW[7:0]} \\
+        \bitbox{8}{\footnotesize R/W}
+    \end{bytefield}
+    \caption{REG2 Bit Assignments}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c l c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Bit} & \textbf{Field} & \textbf{Access} & \textbf{Reset} & \textbf{Description} \\
+        \midrule
+        7:0 & \texttt{DUTY LOW} & R/W & \texttt{0x00} & Low Byte for the duty cycle \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{bytefield}[bitwidth=1.8cm, endianness=big]{8}
+        \bitheader{0-7} \\
+        \bitbox{8}{PWM HIGH[7:0]} \\
+        \bitbox{8}{\footnotesize R/W}
+    \end{bytefield}
+    \caption{REG3 Bit Assignments}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c l c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Bit} & \textbf{Field} & \textbf{Access} & \textbf{Reset} & \textbf{Description} \\
+        \midrule
+        7:0 & \texttt{DUTY HIGH} & R/W & \texttt{0x00} & High Byte for the duty cycle \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier
+
+% --- REG4 AND REG5 SECTION ---
+\subsection{REG4 \& REG5: CURRENT LOW AND HIGH (Address: \texttt{0x04 \& 0x05}, Reset: \texttt{0x00})}
+
+This register pair provides the 16-bit ADC current measurement result. REG4 holds the lower 8 bits (bits 7..0), while REG5 holds the upper 8 bits (bits 15..8).
+
+\begin{figure}[H]
+    \centering
+    \begin{bytefield}[bitwidth=1.8cm, endianness=big]{8}
+        \bitheader{0-7} \\
+        \bitbox{8}{CURRENT LOW[7:0]} \\
+        \bitbox{8}{\footnotesize R}
+    \end{bytefield}
+    \caption{REG4 Bit Assignments}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c l c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Bit} & \textbf{Field} & \textbf{Access} & \textbf{Reset} & \textbf{Description} \\
+        \midrule
+        7:0 & \texttt{CURRENT\_L} & R & \texttt{0x00} & Low byte (bits 7..0) of the ADC current measurement \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{bytefield}[bitwidth=1.8cm, endianness=big]{8}
+        \bitheader{0-7} \\
+        \bitbox{8}{CURRENT LOW[7:0]} \\
+        \bitbox{8}{\footnotesize R}
+    \end{bytefield}
+    \caption{REG5 Bit Assignments}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c l c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Bit} & \textbf{Field} & \textbf{Access} & \textbf{Reset} & \textbf{Description} \\
+        \midrule
+        7:0 & \texttt{CURRENT HIGH} & R & \texttt{0x00} & High byte (bits 15..8) of the ADC current measurement \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier
+
+% --- REG6 SECTION ---
+\subsection{REG6: STATUS REGISTER (Address: \texttt{0x06}, Reset: \texttt{0x00})}
+
+This read-only register reports driver status, faults, and motor activity state (errors, faults, and motor status).
+
+\begin{figure}[H]
+    \centering
+    \begin{bytefield}[bitwidth=1.8cm, endianness=big]{8}
+        \bitheader{0-7} \\
+        \bitbox{3}{\colorbox{black}{\textcolor{white}{\scriptsize RESERVED}}} &
+        \bitbox{1}{\scriptsize ACTIVE} &
+        \bitbox{1}{\scriptsize TSD} &
+        \bitbox{1}{\scriptsize UVLO\_CPUV} &
+        \bitbox{1}{\scriptsize OCP} &
+        \bitbox{1}{\scriptsize FAULT} \\
+        \bitbox{3}{\footnotesize R} &
+        \bitbox{1}{\footnotesize R} &
+        \bitbox{1}{\footnotesize R} &
+        \bitbox{1}{\footnotesize R} &
+        \bitbox{1}{\footnotesize R} &
+        \bitbox{1}{\footnotesize R}
+    \end{bytefield}
+    \caption{REG6 Bit Assignments}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c l c c X}
+        \toprule
+        \rowcolor{headergray}
+        \textbf{Bit} & \textbf{Field} & \textbf{Access} & \textbf{Reset} & \textbf{Description} \\
+        \midrule
+        7:5 & \texttt{RESERVED} & R & \texttt{000} & Reserved \\
+        \midrule
+        4 & \texttt{ACTIVE} & R & \texttt{0} & 0: Stop / standby; 1: Motor active (indicates whether motor drive is active: \texttt{CTRL\_EN} = 1 and \texttt{CTRL\_SLEEP} = 0) \\
+        \midrule
+        3 & \texttt{TSD} & R & \texttt{0} & 0: Temperature OK; 1: Overtemperature (driver thermal shutdown) \\
+        \midrule
+        2 & \texttt{UVLO CPUV} & R & \texttt{0} & 0: Voltages OK; 1: Undervoltage (supply undervoltage UVLO or charge pump undervoltage CPUV) \\
+        \midrule
+        1 & \texttt{OCP} & R & \texttt{0} & 0: Normal; 1: Overcurrent detected (output overcurrent OCP or current threshold exceeded in firmware) \\
+        \midrule
+        0 & \texttt{FAULT} & R & \texttt{0} & 0: Normal; 1: Active fault (\texttt{nFAULT} = 0) (indicates a driver fault is asserted on \texttt{nFAULT}) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier
