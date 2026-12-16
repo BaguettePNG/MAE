@@ -126,6 +126,7 @@ void PWM_set_duty(uint16_t duty)
     TIM_SetCompare1(TIM2, duty);
 }
 
+<<<<<<< HEAD
 /* Apply CTRL_REG / PWM_DUTY registers to the hardware (main loop only) */
 static void Motor_Apply(void)
 {
@@ -162,6 +163,8 @@ static void Motor_Apply(void)
     REGISTER[REG_STATUS] = status;
 }
 
+=======
+>>>>>>> 0a7b89e (Update)
 /* ------------------------------------------------------------------------- */
 /* ADC: motor current on PD6 (A6)                                            */
 /* ------------------------------------------------------------------------- */
@@ -256,6 +259,7 @@ int main(void)
 {
     Setup();
 
+<<<<<<< HEAD
     while (1)
     {
         if (regs_dirty)
@@ -266,5 +270,27 @@ int main(void)
 
         Current_Update();
         Delay_Ms(1);
+=======
+    /* Réveille le driver (nSLEEP -> HIGH) */
+    GPIO_WriteBit(SLEEP_PORT, SLEEP_PIN, Bit_SET);
+    Delay_Ms(2);
+
+    /* Sens horaire / avant (PH -> HIGH si besoin) */
+    GPIO_WriteBit(PWM_PORT, PWM_DIR_PIN, Bit_SET);
+
+    while (1)
+    {
+        
+
+        if(CTRL_ENABLE) 
+        {
+            for (int i = 0; i <= PWM_MAX_DUTY; i += 100)
+            {
+                PWM_set_duty((uint16_t)i);
+                Current_Update();
+                Delay_Ms(500);
+            }
+        }
+>>>>>>> 0a7b89e (Update)
     }
 }
