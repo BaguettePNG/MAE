@@ -1,0 +1,154 @@
+** Drc report for MOTOR_BOARD.kicad_pcb **
+** Created on 2026-11-17T14:26:19+0100 **
+
+** Found 42 DRC violations **
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(163.8250 mm, 58.0000 mm): PTH pad 18 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(163.8250 mm, 59.0000 mm): PTH pad 19 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(163.8250 mm, 60.0000 mm): PTH pad 20 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(162.6250 mm, 58.0000 mm): PTH pad 21 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(162.6250 mm, 59.0000 mm): PTH pad 22 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(162.6250 mm, 60.0000 mm): PTH pad 23 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(161.4250 mm, 58.0000 mm): PTH pad 24 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(161.4250 mm, 59.0000 mm): PTH pad 25 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(161.4250 mm, 60.0000 mm): PTH pad 26 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(160.2250 mm, 58.0000 mm): PTH pad 27 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(160.2250 mm, 59.0000 mm): PTH pad 28 [<no net>] of U103
+[annular_width]: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0500 mm)
+    Rule: board setup constraints; error
+    @(160.2250 mm, 60.0000 mm): PTH pad 29 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(163.8250 mm, 59.0000 mm): PTH pad 19 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(163.8250 mm, 60.0000 mm): PTH pad 20 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(163.8250 mm, 58.0000 mm): PTH pad 18 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(162.6250 mm, 58.0000 mm): PTH pad 21 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 1.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(162.6250 mm, 59.0000 mm): PTH pad 22 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(162.6250 mm, 60.0000 mm): PTH pad 23 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 1.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(161.4250 mm, 59.0000 mm): PTH pad 25 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(161.4250 mm, 60.0000 mm): PTH pad 26 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(161.4250 mm, 58.0000 mm): PTH pad 24 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(160.2250 mm, 58.0000 mm): PTH pad 27 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(160.2250 mm, 59.0000 mm): PTH pad 28 [<no net>] of U103
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.5500 mm)
+    Rule: netclass 'Power'; error
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+    @(160.2250 mm, 60.0000 mm): PTH pad 29 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(163.8250 mm, 58.0000 mm): PTH pad 18 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(163.8250 mm, 59.0000 mm): PTH pad 19 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(163.8250 mm, 60.0000 mm): PTH pad 20 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(162.6250 mm, 58.0000 mm): PTH pad 21 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(162.6250 mm, 59.0000 mm): PTH pad 22 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(162.6250 mm, 60.0000 mm): PTH pad 23 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(161.4250 mm, 58.0000 mm): PTH pad 24 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(161.4250 mm, 59.0000 mm): PTH pad 25 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(161.4250 mm, 60.0000 mm): PTH pad 26 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(160.2250 mm, 58.0000 mm): PTH pad 27 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(160.2250 mm, 59.0000 mm): PTH pad 28 [<no net>] of U103
+[drill_out_of_range]: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)
+    Rule: board setup constraints; error
+    @(160.2250 mm, 60.0000 mm): PTH pad 29 [<no net>] of U103
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.1800 mm, 57.7700 mm): Polygon of U103 on F.Mask
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.1800 mm, 57.7700 mm): Polygon of U103 on F.Mask
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.1800 mm, 57.7700 mm): Polygon of U103 on F.Mask
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.1800 mm, 57.7700 mm): Polygon of U103 on F.Mask
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.1800 mm, 57.7700 mm): Polygon of U103 on F.Mask
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.1800 mm, 57.7700 mm): Polygon of U103 on F.Mask
+    @(162.0250 mm, 59.0000 mm): Pad 17 [GND] of U103 on F.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

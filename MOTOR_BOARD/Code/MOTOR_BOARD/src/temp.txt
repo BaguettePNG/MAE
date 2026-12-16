@@ -1,0 +1,269 @@
+/*******************************************************************************
+ * File Name : main.c
+ * Description: CH32V00x I2C1, complementary PWM (>=1 kHz) & ADC current sense.
+ ******************************************************************************/
+
+#include "ch32v00x.h"
+#include "debug.h"
+#include "ch32v00x_i2c.h"
+
+#ifndef SUCCESS
+#define SUCCESS (0U)
+#endif
+
+#ifndef ERROR
+#define ERROR   (1U)
+#endif
+
+/* Pin & Peripheral Definitions */
+#define I2C_BUS_PORT            GPIOC
+#define I2C_BUS_RCC_APB2        RCC_APB2Periph_GPIOC
+#define I2C_BUS_RCC_APB1        RCC_APB1Periph_I2C1
+#define I2C_SDA_PIN             GPIO_Pin_1   /* PC1 = SDA */
+#define I2C_SCL_PIN             GPIO_Pin_2   /* PC2 = SCL */
+#define I2C_PINS_MASK           (I2C_SDA_PIN | I2C_SCL_PIN)
+
+#define I2C_CLOCK_HZ            100000     /* 100 kHz standard mode (<= 400000) */
+#define I2C_TIMEOUT_COUNT       100000U
+
+#define SLEEP_BUS_PORT          GPIOC
+#define SLEEP_PLUS_PIN          GPIO_Pin_4
+
+#define PWM_BUS_PORT            GPIOD
+#define PWM_PLUS_PIN            GPIO_Pin_4   /* PD4 = TIM1_CH4  */
+#define PWM_MOIN_PIN            GPIO_Pin_5   /* PD5 = TIM1_CH4N (complementaire) */
+
+#define CURRENT_BUS_PORT        GPIOD
+#define CURRENT_PIN             GPIO_Pin_6   /* PD6 = ADC1_CH6 */
+
+/* ~20.83 kHz @ 48 MHz : 48,000,000 / (9 * 256) = 20,833 Hz (> 1 kHz) */
+#define PWM_PRESCALER           9U
+#define PWM_PERIOD              255U
+
+/* REGISTER Definitions */
+#define I2C_MOTOR_ADDRESS       0x50
+
+#define READ                    ((I2C_MOTOR_ADDRESS << 1) | 1U)
+#define WRITE                   ((I2C_MOTOR_ADDRESS << 1) | 0U)
+
+#define REG_MOTOR_ID            0x00
+#define REG_CTRL_REG            0x01
+#define REG_PWM_DUTY_L          0x02
+#define REG_PWM_DUTY_H          0x03
+#define REG_CURRENT_L           0x04
+#define REG_CURRENT_H           0x05
+#define REG_STATUS              0x06
+
+uint8_t REGISTER[7] = {
+    0b00110010, /* REG_MOTOR_ID   -> Default 0x32 R   */
+    0b00000000, /* REG_CTRL_REG   -> Default 0x00 R/W */
+    0b00000000, /* REG_PWM_DUTY_L -> Default 0x00 R/W */
+    0b00000000, /* REG_PWM_DUTY_H -> Default 0x00 R/W */
+    0b00000000, /* REG_CURRENT_L  -> Default 0x00 R   */
+    0b00000000, /* REG_CURRENT_H  -> Default 0x00 R   */
+    0b00000000  /* REG_STATUS     -> Default 0x00 R   */
+};
+
+/* rw : 0 = lecture (READ), 1 = ecriture (WRITE) */
+uint8_t Register_Edit(uint8_t addr, uint8_t rw, uint8_t reg_addr, uint8_t value)
+{
+    if ((addr != I2C_MOTOR_ADDRESS) || (reg_addr >= sizeof(REGISTER)))
+    {
+        return 0U;
+    }
+
+    switch (reg_addr)
+    {
+        case REG_MOTOR_ID:
+        case REG_CURRENT_L:
+        case REG_CURRENT_H:
+        case REG_STATUS:
+            return REGISTER[reg_addr];
+
+        case REG_CTRL_REG:
+        case REG_PWM_DUTY_L:
+        case REG_PWM_DUTY_H:
+            if (rw != 0U)
+            {
+                REGISTER[reg_addr] = value;
+            }
+            return REGISTER[reg_addr];
+
+        default:
+            return 0U;
+    }
+}
+
+void Sleep_Init(void)
+{
+    GPIO_InitTypeDef GPIO_InitStructure = {0};
+
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOC, ENABLE);
+
+    GPIO_InitStructure.GPIO_Pin = SLEEP_PLUS_PIN;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_Init(SLEEP_BUS_PORT, &GPIO_InitStructure);
+
+    /* Reveil du driver par defaut */
+    GPIO_WriteBit(SLEEP_BUS_PORT, SLEEP_PLUS_PIN, Bit_SET);
+}
+
+void I2C1_Init(uint32_t clock_speed)
+{
+    GPIO_InitTypeDef GPIO_InitStructure = {0};
+    I2C_InitTypeDef I2C_InitStructure = {0};
+
+    RCC_APB2PeriphClockCmd(I2C_BUS_RCC_APB2, ENABLE);
+    RCC_APB1PeriphClockCmd(I2C_BUS_RCC_APB1, ENABLE);
+
+    GPIO_InitStructure.GPIO_Pin = I2C_PINS_MASK;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_OD;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_Init(I2C_BUS_PORT, &GPIO_InitStructure);
+
+    I2C_InitStructure.I2C_ClockSpeed = clock_speed;
+    I2C_InitStructure.I2C_Mode = I2C_Mode_I2C;
+    I2C_InitStructure.I2C_DutyCycle = I2C_DutyCycle_2;
+    I2C_InitStructure.I2C_OwnAddress1 = 0x00;
+    I2C_InitStructure.I2C_Ack = I2C_Ack_Enable;
+    I2C_InitStructure.I2C_AcknowledgedAddress = I2C_AcknowledgedAddress_7bit;
+    I2C_Init(I2C1, &I2C_InitStructure);
+
+    I2C_Cmd(I2C1, ENABLE);
+}
+
+void PWM_init(void)
+{
+    GPIO_InitTypeDef GPIO_InitStructure = {0};
+    TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure = {0};
+    TIM_OCInitTypeDef TIM_OCInitStructure = {0};
+    TIM_BDTRInitTypeDef TIM_BDTRInitStructure = {0};
+
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOD | RCC_APB2Periph_TIM1, ENABLE);
+
+    /* PD4 (TIM1_CH4) et PD5 (TIM1_CH4N) en sortie alternative push-pull */
+    GPIO_InitStructure.GPIO_Pin = PWM_PLUS_PIN | PWM_MOIN_PIN;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_Init(PWM_BUS_PORT, &GPIO_InitStructure);
+
+    /* Base de temps TIM1 (> 1 kHz) */
+    TIM_TimeBaseInitStructure.TIM_Prescaler = PWM_PRESCALER - 1U;
+    TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Up;
+    TIM_TimeBaseInitStructure.TIM_Period = PWM_PERIOD;
+    TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;
+    TIM_TimeBaseInitStructure.TIM_RepetitionCounter = 0;
+    TIM_TimeBaseInit(TIM1, &TIM_TimeBaseInitStructure);
+
+    /* Canal 4 normal (PD4) et complementaire (PD5) */
+    TIM_OCInitStructure.TIM_OCMode = TIM_OCMode_PWM1;
+    TIM_OCInitStructure.TIM_OutputState = TIM_OutputState_Enable;
+    TIM_OCInitStructure.TIM_OutputNState = TIM_OutputNState_Enable;
+    TIM_OCInitStructure.TIM_Pulse = 0;
+    TIM_OCInitStructure.TIM_OCPolarity = TIM_OCPolarity_High;
+    TIM_OCInitStructure.TIM_OCNPolarity = TIM_OCNPolarity_High;
+    TIM_OCInitStructure.TIM_OCIdleState = TIM_OCIdleState_Reset;
+    TIM_OCInitStructure.TIM_OCNIdleState = TIM_OCNIdleState_Reset;
+    TIM_OC4Init(TIM1, &TIM_OCInitStructure);
+
+    /* Temps mort (dead-time) pour eviter le shoot-through sur pont/demi-pont */
+    TIM_BDTRInitStructure.TIM_OSSRState = TIM_OSSRState_Enable;
+    TIM_BDTRInitStructure.TIM_OSSIState = TIM_OSSIState_Enable;
+    TIM_BDTRInitStructure.TIM_LOCKLevel = TIM_LOCKLevel_OFF;
+    TIM_BDTRInitStructure.TIM_DeadTime = 16U; /* Ajustable selon ton driver */
+    TIM_BDTRInitStructure.TIM_Break = TIM_Break_Disable;
+    TIM_BDTRInitStructure.TIM_BreakPolarity = TIM_BreakPolarity_Low;
+    TIM_BDTRInitStructure.TIM_AutomaticOutput = TIM_AutomaticOutput_Enable;
+    TIM_BDTRConfig(TIM1, &TIM_BDTRInitStructure);
+
+    TIM_OC4PreloadConfig(TIM1, TIM_OCPreload_Enable);
+    TIM_ARRPreloadConfig(TIM1, ENABLE);
+    TIM_Cmd(TIM1, ENABLE);
+    TIM_CtrlPWMOutputs(TIM1, ENABLE);
+}
+
+void PWM_set_duty(uint8_t duty)
+{
+    uint16_t pulse = (uint16_t)duty;
+
+    TIM_SetCompare4(TIM1, pulse);
+
+    Register_Edit(I2C_MOTOR_ADDRESS, 1U, REG_PWM_DUTY_L, (uint8_t)(pulse & 0xFFU));
+    Register_Edit(I2C_MOTOR_ADDRESS, 1U, REG_PWM_DUTY_H, (uint8_t)((pulse >> 8) & 0xFFU));
+}
+
+void Current_ADC_Init(void)
+{
+    GPIO_InitTypeDef GPIO_InitStructure = {0};
+    ADC_InitTypeDef ADC_InitStructure = {0};
+
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOD | RCC_APB2Periph_ADC1, ENABLE);
+    RCC_ADCCLKConfig(RCC_PCLK2_Div8);
+
+    /* PD6 en entree analogique */
+    GPIO_InitStructure.GPIO_Pin = CURRENT_PIN;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AIN;
+    GPIO_Init(CURRENT_BUS_PORT, &GPIO_InitStructure);
+
+    ADC_DeInit(ADC1);
+    ADC_InitStructure.ADC_Mode = ADC_Mode_Independent;
+    ADC_InitStructure.ADC_ScanConvMode = DISABLE;
+    ADC_InitStructure.ADC_ContinuousConvMode = DISABLE;
+    ADC_InitStructure.ADC_ExternalTrigConv = ADC_ExternalTrigConv_None;
+    ADC_InitStructure.ADC_DataAlign = ADC_DataAlign_Right;
+    ADC_InitStructure.ADC_NbrOfChannel = 1;
+    ADC_Init(ADC1, &ADC_InitStructure);
+
+    ADC_Cmd(ADC1, ENABLE);
+
+    ADC_ResetCalibration(ADC1);
+    while (ADC_GetResetCalibrationStatus(ADC1))
+    {
+    }
+    ADC_StartCalibration(ADC1);
+    while (ADC_GetCalibrationStatus(ADC1))
+    {
+    }
+}
+
+uint16_t ADC_Read_Current(void)
+{
+    uint16_t raw;
+
+    ADC_RegularChannelConfig(ADC1, ADC_Channel_6, 1, ADC_SampleTime_241Cycles);
+    ADC_SoftwareStartConvCmd(ADC1, ENABLE);
+
+    while (!ADC_GetFlagStatus(ADC1, ADC_FLAG_EOC))
+    {
+    }
+
+    raw = ADC_GetConversionValue(ADC1);
+
+    REGISTER[REG_CURRENT_L] = (uint8_t)(raw & 0xFFU);
+    REGISTER[REG_CURRENT_H] = (uint8_t)((raw >> 8) & 0xFFU);
+
+    return raw;
+}
+
+int main(void)
+{
+    uint16_t current_raw = 0;
+
+    SystemCoreClockUpdate();
+    Delay_Init();
+
+    Sleep_Init();
+    I2C1_Init(I2C_CLOCK_HZ);
+    PWM_init();
+    Current_ADC_Init();
+
+    PWM_set_duty(128); /* ~50% duty cycle */
+
+    while (1)
+    {
+        current_raw = ADC_Read_Current();
+        (void)current_raw;
+        Delay_Ms(100);
+    }
+}
